@@ -1,5 +1,4 @@
 library(rblimp)
-set_blimp('/applications/blimp/blimp-nightly')
 
 connect <- url('https://raw.githubusercontent.com/blimp-stats/rblimp-examples/main/Data/Ex5.20.RDS', 'rb')
 data <- readRDS(connect); close(connect)

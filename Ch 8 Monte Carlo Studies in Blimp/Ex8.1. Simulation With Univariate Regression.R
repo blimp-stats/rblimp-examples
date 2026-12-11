@@ -1,5 +1,4 @@
 library(rblimp)
-set_blimp("/Applications/Blimp/blimp-nightly")
 
 mymodel <- rblimp(
   data = SIMULATE(
