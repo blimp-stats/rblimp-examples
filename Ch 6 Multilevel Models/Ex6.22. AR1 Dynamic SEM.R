@@ -51,13 +51,22 @@ mymodel3 <- rblimp(
     phi_j ~ w1_j w2_j;
     beta_j ~ w1_j w2_j;
     level1.models:
+    ylag_c = y_i.lag - ymean_j;
+    x_c = x_i - xmean_j;
     x_i ~ 1@xmean_j;
-    y_i ~ 1@ymean_j (y_i.lag - ymean_j)@phi_j (x_i - xmean_j)@beta_j;
+    y_i ~ 1@ymean_j ylag_c@phi_j x_c@beta_j;
     variance.model:
     logvar_j ~ 1 w1_j w2_j;
     var(y_i) ~ 1@logvar_j;',
+  simple = '
+    ylag_c | w1_j;
+    ylag_c | w2_j;
+    x_c | w1_j;
+    x_c | w2_j',
   seed = 90291,
   burn = 20000,
   iter = 20000)
 
 output(mymodel3)
+simple_plot(y_i ~ ylag_c | w1_j, mymodel3)
+simple_plot(y_i ~ x_c | w1_j, mymodel3)

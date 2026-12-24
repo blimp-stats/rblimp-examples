@@ -10,7 +10,10 @@ mymodel <- rblimp(
   model = '
     m ~ x@alpha d x*d@alphadif;
     y ~ m@beta x d m*d@betadif;',
-  simple = 'x | d',
+  simple = '
+    x | d;
+    m | d;
+    (alpha + alphadif*d)*(beta + betadif*d) | d',
   parameters = '
     indirect_d0 = alpha * beta;
     indirect_d1 = ( alpha + alphadif ) * ( beta + betadif );
@@ -25,4 +28,4 @@ posterior_plot(mymodel,'indirect_d1')
 posterior_plot(mymodel,'indirect_dif')
 posterior_plot(mymodel)
 simple_plot(m ~ x | d, mymodel)
-simple_plot(y ~ x | d, mymodel)
+simple_plot(y ~ m | d, mymodel)

@@ -33,9 +33,11 @@ mymodel2 <- rblimp(
     beta0_j ~~ beta1_j;
     level1.model:
     y_i ~ 1@beta0_j x_i@beta1_j',
+  simple = 'x_i | m_j',
   seed = 90291,
   burn = 10000,
   iter = 10000)
 
 output(mymodel2)
 posterior_plot(mymodel2)
+simple_plot(y_i ~ x_i | m_j, mymodel2)

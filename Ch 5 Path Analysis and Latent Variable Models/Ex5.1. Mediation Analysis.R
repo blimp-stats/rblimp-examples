@@ -26,7 +26,7 @@ mymodelb <- rblimp(
    y ~ x (m / alpha)@indirect;', 
   parameters = '
   indirect ~ normal(0, 10); # Informative Prior on Indirect effect
-  alpha ~ normal(0, Inf);   # Uniformative Prior on A path',
+  alpha ~ normal(0, Inf);   # Uninformative Prior on A path',
   seed = 90291,
   burn = 20000,
   iter = 20000)
