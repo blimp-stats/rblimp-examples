@@ -2,7 +2,7 @@ library(rblimp)
 library(lavaan.mi)
 library(lavaan)
 
-connect <- url('https://raw.githubusercontent.com/blimp-stats/rblimp-examples/main/Data/Ex5.10.RDS', 'rb')
+connect <- url('https://raw.githubusercontent.com/blimp-stats/rblimp-examples/main/Data/Ex5.11.RDS', 'rb')
 data <- readRDS(connect); close(connect)
 
 mymodel <- rblimp_fcs(

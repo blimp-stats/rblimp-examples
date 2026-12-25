@@ -5,21 +5,18 @@ data <- readRDS(connect); close(connect)
 
 mymodel <- rblimp(
   data = data,
-  ordinal = 'd y1:y6 m1:m7',
+  ordinal = 'd y1:y6 m1:m6',
   fixed = 'd',
   latent = 'latenty latentm',
   model = '
     structural.model:
-    latentm ~ x d x*d;
-    latenty ~ latentm x d latentm*d;
+    latentm ~ x d;
+    latenty ~ latentm x d;
     latentm@1;
     latenty@1;
     measurement.models:
     latentm -> m1@xload_prior m2:m6;
     latenty -> y1@yload_prior y2:y6',
-  simple = '
-    x | d;
-    latentm | d',
   parameters = '
     xload_prior ~ truncate(0, Inf);
     yload_prior ~ truncate(0, Inf)',
@@ -29,5 +26,3 @@ mymodel <- rblimp(
 
 output(mymodel)
 posterior_plot(mymodel)
-simple_plot(latentm ~ x | d, mymodel)
-simple_plot(latenty ~ latentm | d, mymodel)
