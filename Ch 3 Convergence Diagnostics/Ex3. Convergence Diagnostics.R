@@ -18,6 +18,6 @@ mymodel <- rblimp(
 
 output(mymodel)
 
-trace_plot(mymodel) + ggplot2::xlim(0, 1000)
+trace_plot(mymodel, 'y_i') + ggplot2::xlim(0, 1000)
 
 

@@ -22,9 +22,8 @@ names(mymodel)
 
 implist <- as.mitml(mymodel)
 
-dat2plot <- do.call(rbind, implist)
-hist(dat2plot$y,breaks = 20)
-hist(dat2plot$y.yjt,breaks = 20)
+distribution_plot(mymodel, 'y')
+distribution_plot(mymodel, 'y.yjt')
 
 mean_x1 <- mean(unlist(lapply(implist, function(data) mean(data$x1))))
 mean_x2 <- mean(unlist(lapply(implist, function(data) mean(data$x2))))

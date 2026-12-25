@@ -23,7 +23,6 @@ residual_plot(mymodel,'y_i')
 
 names(mymodel)
 
-dat2plot <- do.call(rbind, mymodel@imputations)
-hist(dat2plot$y_i.residual,breaks = 50)
-hist(dat2plot$"y_i[level2id]",breaks = 50)
-hist(dat2plot$"y_i$x1_i[level2id]",breaks = 50)
+distribution_plot(mymodel, 'y_i.residual')
+distribution_plot(mymodel, 'y_i[level2id]')
+distribution_plot(mymodel, 'y_i$x1_i[level2id]')
