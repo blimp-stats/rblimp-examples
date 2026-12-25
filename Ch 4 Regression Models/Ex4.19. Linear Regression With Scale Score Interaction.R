@@ -5,17 +5,18 @@ data <- readRDS(connect); close(connect)
 
 mymodel <- rblimp(
   data = data,
-  ordinal = 'y d1 d2',
-  fixed = 'd1 x1',
+  ordinal = 'y1:y5 x1:x7 m',
   model = '
     focal.model:
-    logit(y) ~ x1 x2 d1 d2;
+    xscale = x1:+:x7;
+    yscale ~ xscale m m*xscale;
     predictor.model:
-    yjt(x2 - 15) ~ x1 d1;
-    d2 ~ x2 x1 d1',
+    x1:x7 m ~ 1;
+    auxiliary.model:
+    y1:y5 ~ yscale',
   seed = 90291,
-  burn = 10000,
-  iter = 10000)
+  burn = 20000,
+  iter = 20000)
 
 output(mymodel)
-posterior_plot(mymodel, 'y')
+posterior_plot(mymodel, 'yscale')

@@ -6,16 +6,12 @@ data <- readRDS(connect); close(connect)
 mymodel <- rblimp(
   data = data,
   ordinal = 'd',
-  fixed = 'x2 x3',
-  model = '
-    focal.model:
-    y ~ d;
-    propensity.model:
-    logit(d) ~ x1 x2 x3 x4 x1*x2 x1*x3 x1*x4 x2*x3 x2*x4 x3*x4',
+  fixed = 'x1',
+  center = 'x1 x2',
+  model = 'yjt(y - 9) ~ x1 x2 d',
   seed = 90291,
   burn = 10000,
-  iter = 10000,
-  nimps = 20)
+  iter = 10000)
 
 output(mymodel)
-posterior_plot(mymodel)
+posterior_plot(mymodel, 'y')

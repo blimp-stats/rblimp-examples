@@ -1,14 +1,15 @@
 library(rblimp)
 
-connect <- url('https://raw.githubusercontent.com/blimp-stats/rblimp-examples/main/Data/Ex4.20.RDS', 'rb')
+connect <- url('https://raw.githubusercontent.com/blimp-stats/rblimp-examples/main/Data/Ex4.16.RDS', 'rb')
 data <- readRDS(connect); close(connect)
 
 mymodel <- rblimp(
   data = data,
-  ordinal = 'd',
-  fixed = 'x1',
+  ordinal = 'd1 d2',
+  count = 'y',
+  fixed = 'd1 x1',
   center = 'x1 x2',
-  model = 'yjt(y - 9) ~ x1 x2 d',
+  model = 'y ~ d1 d2 x1 x2',
   seed = 90291,
   burn = 10000,
   iter = 10000)

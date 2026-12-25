@@ -1,7 +1,7 @@
 library(rblimp)
 library(mitml)
 
-connect <- url('https://raw.githubusercontent.com/blimp-stats/rblimp-examples/main/Data/Ex4.9.RDS', 'rb')
+connect <- url('https://raw.githubusercontent.com/blimp-stats/rblimp-examples/main/Data/Ex4.10.RDS', 'rb')
 data <- readRDS(connect); close(connect)
 
 mymodel <- rblimp_fcs(
