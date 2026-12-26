@@ -99,6 +99,26 @@
 - 7.15: Two-Level Shared Parameter Model for Intensive Data With Intermittent Missingness  
 - 7.16: Two-Level Diggle–Kenward Model for Intensive Data With Intermittent Missingness  
 
+## CHAPTER 9: VISUAL DISPLAYS IN RBLIMP
+
+- 9.1: Posterior Plots  
+- 9.2: Trace Plots  
+- 9.3.1: Conditional Effects Plots: Continuous Moderator  
+- 9.3.2: Conditional Effects Plots: Discrete Moderator  
+- 9.3.3: Conditional Effects Plots: Discrete Focal Predictor  
+- 9.3.4: Conditional Effects Plots: Multiple Moderators  
+- 9.3.5: Conditional Effects Plots: Random Slopes  
+- 9.3.6: Conditional Effects Plots: Cross-Level Interactions in a Multilevel SEM  
+- 9.3.7: Conditional Effects Plots: Moderated Mediation  
+- 9.4.1: Distribution Plots: Continuous Variables  
+- 9.4.2: Distribution Plots: Binary and Ordinal Variables  
+- 9.4.3: Distribution Plots: Multilevel Models  
+- 9.5.1: Regression Diagnostics Plots: Continuous Outcomes  
+- 9.5.2: Regression Diagnostics Plots: Binary and Ordinal Outcomes  
+- 9.5.3: Regression Diagnostics Plots: Nominal Outcomes  
+- 9.5.4: Regression Diagnostics Plots: Count Outcomes  
+- 9.5.5: Regression Diagnostics Plots: Multilevel Models  
+
 ## CHAPTER 10: MONTE CARLO STUDIES IN BLIMP
 
 - 10.1: Simulation With Univariate Regression
