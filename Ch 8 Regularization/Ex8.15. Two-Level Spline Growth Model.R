@@ -1,6 +1,6 @@
 library(rblimp)
 
-connect <- url('https://raw.githubusercontent.com/blimp-stats/rblimp-examples/main/Data/Ex6.26.RDS', 'rb')
+connect <- url('https://raw.githubusercontent.com/blimp-stats/rblimp-examples/main/Data/Ex8.15.RDS', 'rb')
 data <- readRDS(connect); close(connect)
 
 mymodel <- rblimp(
