@@ -1,6 +1,6 @@
 library(rblimp)
 
-connect <- url('https://raw.githubusercontent.com/blimp-stats/rblimp-examples/main/Data/Ex6.28.RDS', 'rb')
+connect <- url('https://raw.githubusercontent.com/blimp-stats/rblimp-examples/main/Data/Ex6.32.RDS', 'rb')
 data <- readRDS(connect); close(connect)
 
 mymodel <- rblimp(
@@ -25,3 +25,6 @@ mymodel <- rblimp(
 )
 
 output(mymodel)
+
+ggplot2::ggplot(mymodel@average_imp, ggplot2::aes(time_i, y_i.predicted, group = level2id)) +
+  ggplot2::geom_line(alpha = 0.3)

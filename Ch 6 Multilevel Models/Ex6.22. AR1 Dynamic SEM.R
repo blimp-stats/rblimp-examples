@@ -9,16 +9,19 @@ mymodel1 <- rblimp(
   timeid = 'time',
   latent = 'level2id = xmean_j ymean_j phi_j beta_j',
   model = '
+    ylag_c = y_i.lag - ymean_j;
     level2.models:
     1 -> xmean_j ymean_j phi_j beta_j;
     level1.models:
     x_i ~ 1@xmean_j;
-    y_i ~ 1@ymean_j (y_i.lag - ymean_j)@phi_j (x_i - xmean_j)@beta_j;',
+    y_i ~ 1@ymean_j ylag_c@phi_j (x_i - xmean_j)@beta_j;',
+  simple = 'ylag_c | phi_j@quantile',
   seed = 90291,
   burn = 20000,
   iter = 20000)
 
 output(mymodel1)
+simple_plot(y_i ~ ylag_c | phi_j, mymodel1)
 
 mymodel2 <- rblimp(
   data = data,

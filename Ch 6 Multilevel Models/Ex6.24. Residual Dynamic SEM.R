@@ -16,6 +16,7 @@ mymodel <- rblimp(
     level1.models:
     x_i ~ 1@xmean_j;
     y_i ~ 1@ymean_j lag_yres@phi_j (x_i - xmean_j)@beta_1j time@beta_2j;',
+  simple = 'lag_yres | phi_j@quantile',
   seed = 90291,
   burn = 10000,
   iter = 10000
@@ -23,3 +24,4 @@ mymodel <- rblimp(
 
 output(mymodel)
 posterior_plot(mymodel)
+simple_plot(y_i ~ lag_yres | phi_j, mymodel)

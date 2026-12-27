@@ -19,3 +19,6 @@ mymodel <- rblimp(
 
 output(mymodel)
 posterior_plot(mymodel,'y_i')
+
+ggplot2::ggplot(mymodel@average_imp, ggplot2::aes(time_i, y_i.predicted, group = level2id)) +
+  ggplot2::geom_line(alpha = 0.3)
